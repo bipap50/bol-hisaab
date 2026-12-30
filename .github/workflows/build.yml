@@ -10,7 +10,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.7'}
       - run: |
-          unzip -q project*.zip -d p
+          unzip -q project*.zip -d x
+          find x -name '*.zip' -exec unzip -qo {} -d x \;
+          S=$(find x -name settings.gradle | head -n 1)
+          test -n "$S" || { find x; exit 1; }
+          mv "$(dirname "$S")" p
           curl -fL -o m.zip https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip
           mkdir -p p/app/src/main/assets
           unzip -q m.zip -d p/app/src/main/assets
